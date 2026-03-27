@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Cinema & Theater — CTC طرابلس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════════════════ */
+:root {
+  --blue-sky:    #4FC3F7;
+  --blue-mid:    #0288D1;
+  --blue-deep:   #01579B;
+  --blue-darker: #0A1628;
+  --bg:          #070C15;
+  --bg2:         #0D1525;
+  --bg3:         #111D30;
+  --surface:     #0F1929;
+  --surface2:    #16243A;
+  --gold:        #FFD54F;
+  --cream:       #E8EAF0;
+  --muted:       #5A6A85;
+  --border:      rgba(79,195,247,0.12);
+  --glow:        rgba(79,195,247,0.15);
+  --red-acc:     #EF5350;
+  --green-acc:   #66BB6A;
+  --trans:       0.35s cubic-bezier(0.4,0,0.2,1);
+  --font-display:'Bebas Neue', sans-serif;
+  --font-latin:  'Montserrat', sans-serif;
+  --font-ar:     'Cairo', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: var(--font-ar);
+  background: var(--bg);
+  color: var(--cream);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--blue-mid); border-radius:3px; }
+
+/* Grain overlay */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:9998; opacity:.5;
+}
+
+/* ═══════════════════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════════════════ */
+.view { display:none; }
+.view.active { display:block; }
+
+/* ═══════════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════════ */
+#navbar {
+  position:fixed; top:0; width:100%; z-index:1000;
+  padding:0 48px;
+  height:70px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(to bottom, rgba(7,12,21,0.98) 0%, rgba(7,12,21,0.8) 100%);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  transition:var(--trans);
+}
+
+.nav-brand {
+  display:flex; align-items:center; gap:14px;
+  text-decoration:none;
+}
+
+.ctc-logo {
+  font-family: var(--font-latin);
+  font-weight:900;
+  font-size:2rem;
+  background: linear-gradient(135deg, var(--blue-sky) 0%, var(--blue-deep) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:4px;
+  line-height:1;
+}
+
+.brand-text-block { line-height:1.15; }
+.brand-en {
+  display:block;
+  font-family:var(--font-latin);
+  font-size:0.62rem;
+  font-weight:600;
+  letter-spacing:2px;
+  color:var(--blue-sky);
+  text-transform:uppercase;
+  opacity:0.85;
+}
+.brand-ar {
+  display:block;
+  font-size:0.78rem;
+  font-weight:700;
+  color:var(--cream);
+  opacity:0.7;
+}
+
+.nav-links {
+  display:flex; align-items:center; gap:6px; list-style:none;
+}
+
+.nav-links a {
+  color:var(--cream);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:600;
+  padding:8px 16px;
+  border-radius:4px;
+  opacity:0.75;
+  transition:var(--trans);
+  letter-spacing:0.5px;
+}
+
+.nav-links a:hover { opacity:1; color:var(--blue-sky); background:rgba(79,195,247,0.08); }
+.nav-links a.active { opacity:1; color:var(--blue-sky); }
+
+.nav-login-btn {
+  background:linear-gradient(135deg, var(--blue-mid), var(--blue-deep)) !important;
+  color:white !important;
+  opacity:1 !important;
+  padding:8px 20px !important;
+  border-radius:4px !important;
+}
+.nav-login-btn:hover { transform:translateY(-1px); box-shadow:0 4px 20px rgba(2,136,209,0.4) !important; }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+.hero {
+  min-height:100vh;
+  position:relative;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  padding:70px 0 0;
+}
+
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(1,87,155,0.35) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 70%, rgba(79,195,247,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(2,136,209,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #070C15 0%, #0A1628 50%, #070C15 100%);
+}
+
+/* Decorative film reel */
+.film-reel-deco {
+  position:absolute;
+  width:300px; height:300px;
+  border-radius:50%;
+  border:1px solid rgba(79,195,247,0.06);
+  top:-50px; left:-80px;
+  pointer-events:none;
+}
+.film-reel-deco::before {
+  content:'';
+  position:absolute; inset:20px;
+  border-radius:50%;
+  border:1px solid rgba(79,195,247,0.04);
+  box-shadow:inset 0 0 60px rgba(79,195,247,0.02);
+}
+.film-reel-deco-2 {
+  position:absolute;
+  width:200px; height:200px;
+  border-radius:50%;
+  border:1px solid rgba(79,195,247,0.05);
+  bottom:100px; right:-40px;
+  pointer-events:none;
+}
+
+/* Film strip left border */
+.filmstrip-side {
+  position:absolute;
+  top:0; bottom:0; width:36px;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 12px,
+    rgba(255,255,255,0.03) 12px,
+    rgba(255,255,255,0.03) 22px,
+    transparent 22px,
+    transparent 34px
+  );
+  pointer-events:none;
+}
+.filmstrip-side.l { left:0; }
+.filmstrip-side.r { right:0; }
+
+.hero-content {
+  position:relative; z-index:2;
+  text-align:center;
+  padding:0 24px;
+  animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero-tagline {
+  font-size:0.7rem;
+  letter-spacing:6px;
+  color:var(--blue-sky);
+  text-transform:uppercase;
+  margin-bottom:24px;
+  opacity:0;
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-ctc-big {
+  font-family:var(--font-latin);
+  font-weight:900;
+  font-size:clamp(5rem,15vw,12rem);
+  line-height:0.85;
+  background:linear-gradient(135deg, var(--blue-sky) 0%, #64B5F6 40%, var(--blue-deep) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:12px;
+  margin-bottom:10px;
+  opacity:0;
+  animation: fadeUp 1s 0.35s ease both;
+}
+
+.hero-title-ar {
+  font-size:clamp(1.2rem,3vw,2rem);
+  font-weight:300;
+  color:rgba(232,234,240,0.7);
+  letter-spacing:3px;
+  margin-bottom:40px;
+  opacity:0;
+  animation: fadeUp 1s 0.5s ease both;
+}
+
+.hero-scroll {
+  position:absolute;
+  bottom:40px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:var(--muted);
+  font-size:0.7rem;
+  letter-spacing:3px;
+  animation: fadeUp 1s 1.2s ease both, bob 2.5s 2s ease-in-out infinite;
+  opacity:0;
+}
+.hero-scroll::after {
+  content:'';
+  width:1px; height:50px;
+  background:linear-gradient(to bottom, var(--blue-sky), transparent);
+}
+
+@keyframes bob {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50%      { transform:translateX(-50%) translateY(8px); }
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════════════════ */
+.page-section {
+  padding:100px 60px;
+  max-width:1300px;
+  margin:0 auto;
+}
+
+.sec-header {
+  margin-bottom:60px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:24px;
+}
+
+.sec-title-group {}
+
+.sec-eyebrow {
+  font-size:0.65rem;
+  letter-spacing:5px;
+  color:var(--blue-sky);
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:8px;
+  font-family:var(--font-latin);
+}
+
+.sec-title {
+  font-family:var(--font-latin);
+  font-size:clamp(1.6rem,3vw,2.6rem);
+  font-weight:900;
+  color:var(--cream);
+  letter-spacing:2px;
+  display:flex; align-items:center; gap:12px;
+}
+
+.sec-title-ar {
+  font-size:clamp(1rem,2vw,1.4rem);
+  font-weight:300;
+  color:rgba(232,234,240,0.5);
+  letter-spacing:0;
+}
+
+.sec-line {
+  width:40px; height:2px;
+  background:linear-gradient(to left, var(--blue-sky), var(--blue-deep));
+  display:inline-block;
+}
+
+/* ═══════════════════════════════════════════════════
+   MOVIE GRID
+═══════════════════════════════════════════════════ */
+.movies-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+  gap:28px;
+}
+
+.movie-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  overflow:hidden;
+  position:relative;
+  transition:var(--trans);
+  cursor:pointer;
+  border-radius:4px;
+}
+
+.movie-card:hover {
+  border-color:rgba(79,195,247,0.35);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(1,87,155,0.3), 0 0 0 1px rgba(79,195,247,0.15);
+}
+
+.movie-poster-wrap {
+  aspect-ratio:2/3;
+  overflow:hidden;
+  position:relative;
+  background:var(--bg3);
+  display:flex; align-items:center; justify-content:center;
+}
+
+.movie-poster-wrap img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition:transform 0.5s ease;
+}
+
+.movie-card:hover .movie-poster-wrap img { transform:scale(1.06); }
+
+/* Poster placeholder */
+.poster-ph {
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  gap:12px;
+  font-size:3.5rem;
+  background:linear-gradient(135deg, var(--bg3) 0%, var(--surface2) 100%);
+  transition:transform 0.5s ease;
+  color:rgba(79,195,247,0.3);
+}
+.movie-card:hover .poster-ph { transform:scale(1.04); }
+
+.poster-ph-title {
+  font-family:var(--font-latin);
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+  padding:0 16px;
+  text-align:center;
+}
+
+.movie-badge {
+  position:absolute; top:10px; right:10px;
+  background:linear-gradient(135deg,var(--blue-sky),var(--blue-mid));
+  color:var(--bg);
+  font-size:0.6rem;
+  font-weight:900;
+  letter-spacing:2px;
+  padding:4px 10px;
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+  border-radius:2px;
+}
+
+.movie-badge.coming { background:linear-gradient(135deg,#FFB300,#FF6F00); }
+
+.movie-card-body { padding:16px 18px 20px; }
+
+.movie-card-title-en {
+  font-family:var(--font-latin);
+  font-size:1rem;
+  font-weight:700;
+  color:var(--cream);
+  margin-bottom:4px;
+  line-height:1.3;
+}
+
+.movie-card-title-ar {
+  font-size:0.8rem;
+  color:var(--blue-sky);
+  font-weight:600;
+  margin-bottom:12px;
+  opacity:0.85;
+}
+
+.showtimes-block { display:flex; flex-direction:column; gap:6px; }
+
+.showtime-row {
+  display:flex; align-items:center; gap:8px;
+  font-size:0.75rem;
+}
+
+.showtime-date {
+  color:var(--muted);
+  flex-shrink:0;
+  font-family:var(--font-latin);
+}
+
+.showtime-times { display:flex; gap:6px; flex-wrap:wrap; }
+
+.time-chip {
+  background:rgba(79,195,247,0.1);
+  border:1px solid rgba(79,195,247,0.2);
+  color:var(--blue-sky);
+  padding:3px 10px;
+  border-radius:2px;
+  font-size:0.72rem;
+  font-weight:700;
+  font-family:var(--font-latin);
+  letter-spacing:0.5px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align:center;
+  padding:80px 20px;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+
+.empty-state .icon { font-size:3rem; margin-bottom:16px; opacity:0.3; display:block; }
+.empty-state p { font-size:0.9rem; }
+
+/* ═══════════════════════════════════════════════════
+   COMING SOON CARDS - slightly different styling
+═══════════════════════════════════════════════════ */
+#coming-section { background:var(--bg2); padding:100px 0; }
+#coming-section .page-section { padding-top:0; padding-bottom:0; }
+
+.coming-card {
+  background:var(--surface2);
+  border-color:rgba(255,179,0,0.1);
+}
+
+.coming-card:hover {
+  border-color:rgba(255,179,0,0.3);
+  box-shadow:0 20px 60px rgba(255,109,0,0.15), 0 0 0 1px rgba(255,179,0,0.2);
+}
+
+.coming-release {
+  font-size:0.75rem;
+  color:rgba(255,179,0,0.8);
+  font-family:var(--font-latin);
+  font-weight:600;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer {
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:50px 60px 30px;
+}
+
+.footer-inner {
+  max-width:1300px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px;
+  margin-bottom:40px;
+}
+
+.footer-brand .ctc-logo-sm {
+  font-family:var(--font-latin);
+  font-weight:900;
+  font-size:2.2rem;
+  background:linear-gradient(135deg, var(--blue-sky), var(--blue-deep));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:4px;
+  margin-bottom:8px;
+}
+.footer-brand p {
+  font-size:0.8rem;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.footer-col h4 {
+  font-family:var(--font-latin);
+  font-size:0.65rem;
+  letter-spacing:4px;
+  color:var(--blue-sky);
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.footer-col p, .footer-col a {
+  font-size:0.85rem;
+  color:var(--muted);
+  line-height:2;
+  display:block;
+  text-decoration:none;
+  transition:var(--trans);
+}
+.footer-col a:hover { color:var(--blue-sky); }
+
+.footer-bottom {
+  max-width:1300px; margin:0 auto;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:10px;
+}
+
+.footer-bottom p { font-size:0.75rem; color:var(--muted); }
+
+/* ═══════════════════════════════════════════════════
+   LOGIN MODAL OVERLAY
+═══════════════════════════════════════════════════ */
+#login-overlay {
+  position:fixed; inset:0;
+  background:rgba(7,12,21,0.97);
+  backdrop-filter:blur(20px);
+  z-index:2000;
+  display:none;
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+
+#login-overlay.open { display:flex; }
+
+.login-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:48px 44px;
+  width:100%; max-width:440px;
+  position:relative;
+  box-shadow:0 40px 120px rgba(1,87,155,0.3);
+  animation:fadeUp 0.4s ease both;
+}
+
+.login-close {
+  position:absolute; top:16px; left:16px;
+  background:none; border:none;
+  color:var(--muted);
+  font-size:1.4rem;
+  cursor:pointer;
+  transition:var(--trans);
+  line-height:1;
+}
+.login-close:hover { color:var(--cream); }
+
+.login-logo {
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.login-logo .ctc-login {
+  font-family:var(--font-latin);
+  font-weight:900;
+  font-size:3rem;
+  background:linear-gradient(135deg,var(--blue-sky),var(--blue-deep));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:6px;
+}
+
+.login-logo p {
+  font-size:0.75rem;
+  color:var(--muted);
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+.form-field { margin-bottom:18px; }
+
+.form-field label {
+  display:block;
+  font-size:0.72rem;
+  letter-spacing:2px;
+  color:var(--blue-sky);
+  margin-bottom:8px;
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+}
+
+.form-field input {
+  width:100%;
+  background:var(--bg2);
+  border:1px solid rgba(79,195,247,0.15);
+  color:var(--cream);
+  padding:13px 16px;
+  font-family:var(--font-ar);
+  font-size:0.9rem;
+  border-radius:4px;
+  outline:none;
+  transition:var(--trans);
+  direction:ltr;
+}
+
+.form-field input:focus {
+  border-color:var(--blue-sky);
+  background:rgba(79,195,247,0.05);
+  box-shadow:0 0 0 3px rgba(79,195,247,0.08);
+}
+
+.login-btn {
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+  color:white;
+  border:none;
+  border-radius:4px;
+  font-family:var(--font-ar);
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:var(--trans);
+  margin-top:6px;
+  letter-spacing:1px;
+}
+
+.login-btn:hover {
+  background:linear-gradient(135deg, var(--blue-sky), var(--blue-mid));
+  transform:translateY(-1px);
+  box-shadow:0 8px 30px rgba(2,136,209,0.4);
+}
+
+.login-error {
+  background:rgba(239,83,80,0.12);
+  border:1px solid rgba(239,83,80,0.25);
+  color:#EF9A9A;
+  padding:10px 14px;
+  border-radius:4px;
+  font-size:0.82rem;
+  margin-top:14px;
+  display:none;
+}
+
+.login-error.show { display:block; }
+
+/* ═══════════════════════════════════════════════════
+   ADMIN PANEL
+═══════════════════════════════════════════════════ */
+#admin-view {
+  min-height:100vh;
+  background:var(--bg);
+  padding-top:70px;
+}
+
+.admin-topbar {
+  position:fixed; top:0; width:100%; z-index:1000;
+  height:70px;
+  background:rgba(7,12,21,0.98);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+  display:flex; align-items:center;
+  padding:0 40px;
+  justify-content:space-between;
+}
+
+.admin-topbar .ctc-admin {
+  font-family:var(--font-latin);
+  font-weight:900;
+  font-size:1.6rem;
+  background:linear-gradient(135deg,var(--blue-sky),var(--blue-deep));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:3px;
+}
+
+.admin-topbar .admin-label {
+  font-size:0.7rem;
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+}
+
+.admin-user {
+  display:flex; align-items:center; gap:12px;
+  font-size:0.85rem; color:var(--muted);
+}
+
+.admin-user strong { color:var(--blue-sky); }
+
+.logout-btn {
+  background:rgba(239,83,80,0.1);
+  border:1px solid rgba(239,83,80,0.2);
+  color:#EF9A9A;
+  padding:7px 16px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.8rem;
+  font-family:var(--font-ar);
+  transition:var(--trans);
+}
+.logout-btn:hover { background:rgba(239,83,80,0.2); }
+
+/* Admin Layout */
+.admin-layout {
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:calc(100vh - 70px);
+}
+
+.admin-sidebar {
+  background:var(--surface);
+  border-left:1px solid var(--border);
+  padding:30px 20px;
+  display:flex; flex-direction:column; gap:4px;
+}
+
+.sidebar-section-title {
+  font-size:0.6rem;
+  letter-spacing:4px;
+  color:var(--muted);
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+  padding:16px 12px 6px;
+}
+
+.sidebar-btn {
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.85rem;
+  font-family:var(--font-ar);
+  color:var(--muted);
+  background:none; border:none;
+  width:100%;
+  text-align:right;
+  transition:var(--trans);
+}
+
+.sidebar-btn:hover { color:var(--cream); background:rgba(79,195,247,0.06); }
+.sidebar-btn.active { color:var(--blue-sky); background:rgba(79,195,247,0.1); }
+.sidebar-btn .icon { font-size:1rem; }
+
+/* Admin Main */
+.admin-main { padding:40px; overflow-y:auto; }
+
+.admin-panel { display:none; }
+.admin-panel.active { display:block; }
+
+.panel-header {
+  margin-bottom:32px;
+}
+
+.panel-title {
+  font-family:var(--font-latin);
+  font-size:1.6rem;
+  font-weight:900;
+  color:var(--cream);
+  letter-spacing:2px;
+  margin-bottom:6px;
+}
+
+.panel-title-ar {
+  font-size:0.85rem;
+  color:var(--muted);
+}
+
+/* Stats row */
+.stats-row {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;
+  margin-bottom:36px;
+}
+
+.stat-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:20px;
+  text-align:center;
+  transition:var(--trans);
+}
+
+.stat-card:hover { border-color:rgba(79,195,247,0.3); }
+.stat-num { font-family:var(--font-latin); font-size:2.2rem; font-weight:900; color:var(--blue-sky); display:block; }
+.stat-label { font-size:0.75rem; color:var(--muted); margin-top:4px; }
+
+/* Add Movie Form */
+.add-form-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:36px;
+  max-width:700px;
+}
+
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
+.admin-field { margin-bottom:22px; }
+
+.admin-field label {
+  display:block;
+  font-size:0.7rem;
+  letter-spacing:2px;
+  color:var(--blue-sky);
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+  margin-bottom:8px;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+  width:100%;
+  background:var(--bg2);
+  border:1px solid rgba(79,195,247,0.15);
+  color:var(--cream);
+  padding:12px 16px;
+  font-family:var(--font-ar);
+  font-size:0.9rem;
+  border-radius:4px;
+  outline:none;
+  transition:var(--trans);
+}
+
+.admin-field textarea { min-height:90px; resize:vertical; }
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+  border-color:var(--blue-sky);
+  background:rgba(79,195,247,0.04);
+}
+
+.admin-field select option { background:var(--bg2); }
+
+/* Poster Upload */
+.poster-upload-zone {
+  border:2px dashed rgba(79,195,247,0.2);
+  border-radius:6px;
+  padding:30px;
+  text-align:center;
+  cursor:pointer;
+  transition:var(--trans);
+  background:rgba(79,195,247,0.02);
+  position:relative;
+}
+
+.poster-upload-zone:hover { border-color:rgba(79,195,247,0.5); background:rgba(79,195,247,0.05); }
+.poster-upload-zone input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.upload-icon { font-size:2.5rem; margin-bottom:8px; display:block; }
+.upload-text { font-size:0.85rem; color:var(--muted); }
+.upload-text span { color:var(--blue-sky); }
+#poster-preview { max-height:150px; margin:12px auto 0; display:none; border-radius:4px; }
+
+/* Showtimes editor */
+.showtime-entries { display:flex; flex-direction:column; gap:10px; margin-bottom:12px; }
+
+.showtime-entry {
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+}
+
+.showtime-entry input {
+  flex:1; min-width:120px;
+  background:var(--bg2);
+  border:1px solid rgba(79,195,247,0.15);
+  color:var(--cream);
+  padding:9px 12px;
+  font-family:var(--font-ar);
+  font-size:0.85rem;
+  border-radius:4px;
+  outline:none;
+}
+
+.showtime-entry input:focus { border-color:var(--blue-sky); }
+
+.remove-showtime {
+  background:rgba(239,83,80,0.1);
+  border:1px solid rgba(239,83,80,0.2);
+  color:#EF9A9A;
+  padding:8px 12px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.8rem;
+  transition:var(--trans);
+}
+.remove-showtime:hover { background:rgba(239,83,80,0.25); }
+
+.add-showtime-btn {
+  background:rgba(79,195,247,0.08);
+  border:1px solid rgba(79,195,247,0.2);
+  color:var(--blue-sky);
+  padding:9px 18px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.82rem;
+  font-family:var(--font-ar);
+  transition:var(--trans);
+}
+.add-showtime-btn:hover { background:rgba(79,195,247,0.15); }
+
+/* Submit */
+.submit-row { display:flex; gap:12px; align-items:center; margin-top:8px; }
+
+.submit-btn {
+  background:linear-gradient(135deg,var(--blue-mid),var(--blue-deep));
+  color:white; border:none;
+  padding:14px 36px;
+  border-radius:4px;
+  font-family:var(--font-ar);
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:var(--trans);
+  letter-spacing:1px;
+}
+
+.submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(2,136,209,0.4); }
+
+.success-msg {
+  background:rgba(102,187,106,0.12);
+  border:1px solid rgba(102,187,106,0.25);
+  color:#A5D6A7;
+  padding:10px 18px;
+  border-radius:4px;
+  font-size:0.85rem;
+  display:none;
+}
+.success-msg.show { display:block; }
+
+/* Movie list in admin */
+.admin-movie-list { display:flex; flex-direction:column; gap:12px; }
+
+.admin-movie-item {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:16px 20px;
+  display:flex; align-items:center; gap:16px;
+  transition:var(--trans);
+}
+
+.admin-movie-item:hover { border-color:rgba(79,195,247,0.25); }
+
+.admin-movie-thumb {
+  width:50px; height:70px;
+  border-radius:3px;
+  object-fit:cover;
+  background:var(--bg3);
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem;
+  color:var(--muted);
+  border:1px solid var(--border);
+}
+
+.admin-movie-thumb img { width:100%; height:100%; object-fit:cover; border-radius:2px; }
+
+.admin-movie-info { flex:1; }
+.admin-movie-en { font-weight:700; font-size:0.95rem; color:var(--cream); }
+.admin-movie-ar { font-size:0.8rem; color:var(--blue-sky); }
+.admin-movie-meta { font-size:0.75rem; color:var(--muted); margin-top:4px; font-family:var(--font-latin); }
+
+.admin-movie-status {
+  font-size:0.65rem;
+  letter-spacing:2px;
+  padding:4px 10px;
+  border-radius:2px;
+  text-transform:uppercase;
+  font-family:var(--font-latin);
+}
+
+.status-now { background:rgba(102,187,106,0.12); color:#A5D6A7; border:1px solid rgba(102,187,106,0.2); }
+.status-coming { background:rgba(255,179,0,0.12); color:#FFD54F; border:1px solid rgba(255,179,0,0.2); }
+
+.delete-movie-btn {
+  background:none;
+  border:1px solid rgba(239,83,80,0.2);
+  color:#EF9A9A;
+  padding:7px 14px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:0.75rem;
+  font-family:var(--font-ar);
+  transition:var(--trans);
+  flex-shrink:0;
+}
+.delete-movie-btn:hover { background:rgba(239,83,80,0.15); }
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════ */
+@media(max-width:1024px) {
+  .admin-layout { grid-template-columns:1fr; }
+  .admin-sidebar { display:none; }
+  .admin-main { padding:24px; }
+}
+
+@media(max-width:768px) {
+  #navbar { padding:0 20px; }
+  .nav-links { display:none; }
+  .page-section { padding:70px 20px; }
+  footer { padding:40px 20px 24px; }
+  .footer-inner { grid-template-columns:1fr; gap:28px; }
+  .form-row { grid-template-columns:1fr; }
+  .add-form-box { padding:24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ PUBLIC SITE ═══════════════════════ -->
+<div id="public-view" class="view active">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand" onclick="scrollToTop()">
+      <div class="ctc-logo">CTC</div>
+      <div class="brand-text-block">
+        <span class="brand-en">City Cinema and Theater</span>
+        <span class="brand-ar">سيتي سينما</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="scrollToTop()" class="active">الرئيسية</a></li>
+      <li><a href="#now-section">الآن معروض</a></li>
+      <li><a href="#coming-section">قريباً</a></li>
+      <li><a href="#" class="nav-login-btn" onclick="openLogin(event)">تسجيل الدخول</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="film-reel-deco"></div>
+    <div class="film-reel-deco-2"></div>
+    <div class="filmstrip-side l"></div>
+    <div class="filmstrip-side r"></div>
+
+    <div class="hero-content">
+      <p class="hero-tagline">طرابلس · لبنان · سيتي كومبلكس</p>
+      <div class="hero-ctc-big">CTC</div>
+      <p class="hero-title-ar">City Cinema &amp; Theater</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap; opacity:0; animation:fadeUp 1s 0.7s ease both;">
+        <a href="#now-section"
+           style="background:linear-gradient(135deg,var(--blue-mid),var(--blue-deep));color:white;padding:14px 36px;text-decoration:none;font-weight:700;font-size:0.95rem;border-radius:4px;letter-spacing:1px;transition:var(--trans);"
+           onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 30px rgba(2,136,209,0.45)'"
+           onmouseout="this.style.transform='';this.style.boxShadow=''">🎬 الآن معروض</a>
+        <a href="#coming-section"
+           style="background:transparent;color:var(--cream);padding:14px 36px;text-decoration:none;font-weight:600;font-size:0.95rem;border-radius:4px;border:1px solid rgba(79,195,247,0.25);letter-spacing:1px;transition:var(--trans);"
+           onmouseover="this.style.borderColor='var(--blue-sky)';this.style.color='var(--blue-sky)'"
+           onmouseout="this.style.borderColor='rgba(79,195,247,0.25)';this.style.color='var(--cream)'">🎞️ قريباً</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">اكتشف</div>
+  </section>
+
+  <!-- NOW SHOWING -->
+  <section id="now-section" style="background:var(--bg); padding:80px 0;">
+    <div class="page-section" style="padding-top:0;padding-bottom:0;">
+      <div class="sec-header">
+        <div class="sec-title-group">
+          <span class="sec-eyebrow">على شاشاتنا الآن</span>
+          <div class="sec-title">
+            NOW SHOWING
+            <span class="sec-title-ar">الآن معروض</span>
+          </div>
+        </div>
+        <span class="sec-line"></span>
+      </div>
+      <div class="movies-grid" id="now-grid">
+        <!-- populated by JS -->
+        <div class="empty-state" id="now-empty">
+          <span class="icon">🎬</span>
+          <p>سيتم إضافة أفلام قريباً</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section id="coming-section" style="background:var(--bg2); padding:80px 0;">
+    <div class="page-section" style="padding-top:0;padding-bottom:0;">
+      <div class="sec-header">
+        <div class="sec-title-group">
+          <span class="sec-eyebrow">عروض مرتقبة</span>
+          <div class="sec-title">
+            COMING SOON
+            <span class="sec-title-ar">قريباً</span>
+          </div>
+        </div>
+        <span class="sec-line"></span>
+      </div>
+      <div class="movies-grid" id="coming-grid">
+        <div class="empty-state" id="coming-empty">
+          <span class="icon">🌟</span>
+          <p>ترقبوا أفلاماً رائعة قريباً</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="ctc-logo-sm">CTC</div>
+        <p style="margin-top:6px">City Cinema and Theater<br>سيتي سينما وثياتر<br>أفضل تجربة سينمائية في طرابلس</p>
+      </div>
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <p>📍 سيتي كومبلكس، طرابلس، الطابق الأول</p>
+        <p>📞 <a href="tel:0096106442471">06 442471</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <a href="#now-section">الآن معروض</a>
+        <a href="#coming-section">قريباً</a>
+        <a href="#" onclick="openLogin(event)">لوحة الإدارة</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 City Cinema and Theater — CTC. جميع الحقوق محفوظة.</p>
+      <p style="font-family:var(--font-latin); letter-spacing:1px;">طرابلس · لبنان</p>
+    </div>
+  </footer>
+
+</div><!-- /public-view -->
+
+
+<!-- ═══════════════════════ LOGIN OVERLAY ═══════════════════════ -->
+<div id="login-overlay">
+  <div class="login-box">
+    <button class="login-close" onclick="closeLogin()">✕</button>
+    <div class="login-logo">
+      <div class="ctc-login">CTC</div>
+      <p>ADMIN ACCESS — لوحة الإدارة</p>
+    </div>
+    <div class="form-field">
+      <label>اسم المستخدم</label>
+      <input type="text" id="login-user" placeholder="username" autocomplete="username">
+    </div>
+    <div class="form-field">
+      <label>كلمة المرور</label>
+      <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="login-btn" onclick="doLogin()">الدخول إلى لوحة التحكم</button>
+    <div class="login-error" id="login-error">❌ اسم المستخدم أو كلمة المرور غير صحيحة</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ ADMIN VIEW ═══════════════════════ -->
+<div id="admin-view" class="view">
+
+  <!-- Top Bar -->
+  <div class="admin-topbar">
+    <div>
+      <span class="ctc-admin">CTC</span>
+      <span class="admin-label" style="margin-right:12px;">Admin Panel</span>
+    </div>
+    <div class="admin-user">
+      <span>مرحباً، <strong id="admin-name">adam</strong></span>
+      <button class="logout-btn" onclick="doLogout()">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-section-title">القائمة</div>
+      <button class="sidebar-btn active" onclick="switchPanel('dashboard',this)">
+        <span class="icon">📊</span> لوحة القيادة
+      </button>
+      <button class="sidebar-btn" onclick="switchPanel('add-movie',this)">
+        <span class="icon">➕</span> إضافة فيلم جديد
+      </button>
+      <button class="sidebar-btn" onclick="switchPanel('manage-movies',this)">
+        <span class="icon">🎬</span> إدارة الأفلام
+      </button>
+      <div class="sidebar-section-title">الموقع</div>
+      <button class="sidebar-btn" onclick="doLogout()">
+        <span class="icon">↩️</span> العودة للموقع
+      </button>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+
+      <!-- Dashboard -->
+      <div id="panel-dashboard" class="admin-panel active">
+        <div class="panel-header">
+          <div class="panel-title">DASHBOARD</div>
+          <div class="panel-title-ar">لوحة القيادة</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-now">0</span>
+            <div class="stat-label">أفلام الآن معروضة</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-coming">0</span>
+            <div class="stat-label">أفلام قريباً</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total">0</span>
+            <div class="stat-label">إجمالي الأفلام</div>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px;">
+          <div style="font-family:var(--font-latin);font-size:0.65rem;letter-spacing:4px;color:var(--blue-sky);text-transform:uppercase;margin-bottom:12px;">Quick Actions</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button onclick="switchPanel('add-movie',document.querySelector('.sidebar-btn:nth-child(3)'))"
+              style="background:linear-gradient(135deg,var(--blue-mid),var(--blue-deep));color:white;border:none;padding:12px 24px;border-radius:4px;cursor:pointer;font-family:var(--font-ar);font-weight:700;font-size:0.9rem;">
+              ➕ إضافة فيلم جديد
+            </button>
+            <button onclick="switchPanel('manage-movies',document.querySelector('.sidebar-btn:nth-child(4)'))"
+              style="background:rgba(79,195,247,0.1);border:1px solid rgba(79,195,247,0.2);color:var(--blue-sky);padding:12px 24px;border-radius:4px;cursor:pointer;font-family:var(--font-ar);font-size:0.9rem;">
+              🎬 إدارة الأفلام
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Movie -->
+      <div id="panel-add-movie" class="admin-panel">
+        <div class="panel-header">
+          <div class="panel-title">ADD MOVIE</div>
+          <div class="panel-title-ar">إضافة فيلم جديد</div>
+        </div>
+        <div class="add-form-box">
+
+          <!-- Poster Upload -->
+          <div class="admin-field">
+            <label>بوستر الفيلم</label>
+            <div class="poster-upload-zone" onclick="document.getElementById('poster-input').click()">
+              <input type="file" id="poster-input" accept="image/*" onchange="previewPoster(event)">
+              <span class="upload-icon">🖼️</span>
+              <div class="upload-text">اسحب الصورة هنا أو <span>اضغط للاختيار</span></div>
+              <img id="poster-preview" alt="poster preview">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="admin-field">
+              <label>عنوان الفيلم (English)</label>
+              <input type="text" id="movie-title-en" placeholder="e.g. Mission Impossible">
+            </div>
+            <div class="admin-field">
+              <label>عنوان الفيلم (عربي)</label>
+              <input type="text" id="movie-title-ar" placeholder="مثل: مهمة مستحيلة">
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label>حالة العرض</label>
+            <select id="movie-status">
+              <option value="now">الآن معروض — Now Showing</option>
+              <option value="coming">قريباً — Coming Soon</option>
+            </select>
+          </div>
+
+          <!-- Showtimes -->
+          <div class="admin-field" id="showtimes-field">
+            <label>أوقات العرض</label>
+            <div class="showtime-entries" id="showtime-entries">
+              <div class="showtime-entry">
+                <input type="text" placeholder="مثال: الخميس، ١٥ مايو ٢٠٢٦" class="st-date">
+                <input type="text" placeholder="مثال: 17:30, 20:15" class="st-times">
+                <button class="remove-showtime" onclick="removeShowtime(this)">✕</button>
+              </div>
+            </div>
+            <button class="add-showtime-btn" onclick="addShowtime()">+ إضافة وقت عرض آخر</button>
+          </div>
+
+          <div class="admin-field" id="release-field" style="display:none;">
+            <label>تاريخ الإصدار المتوقع</label>
+            <input type="text" id="movie-release" placeholder="مثال: صيف ٢٠٢٦">
+          </div>
+
+          <div class="submit-row">
+            <button class="submit-btn" onclick="addMovie()">حفظ ونشر الفيلم 🚀</button>
+            <div class="success-msg" id="add-success">✅ تم إضافة الفيلم بنجاح!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manage Movies -->
+      <div id="panel-manage-movies" class="admin-panel">
+        <div class="panel-header">
+          <div class="panel-title">MANAGE MOVIES</div>
+          <div class="panel-title-ar">إدارة الأفلام</div>
+        </div>
+        <div class="admin-movie-list" id="admin-movie-list">
+          <!-- populated by JS -->
+        </div>
+        <div id="no-movies-msg" style="color:var(--muted);text-align:center;padding:40px;display:none;">لا توجد أفلام بعد. أضف أول فيلم!</div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- /admin-view -->
+
+
+<script>
+/* ══════════════════════════════════════════
+   DATA STORE (localStorage)
+══════════════════════════════════════════ */
+const STORE_KEY = 'ctc_movies';
+
+function getMovies() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveMovies(movies) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(movies));
+}
+
+/* ══════════════════════════════════════════
+   AUTH
+══════════════════════════════════════════ */
+const CREDS = { user: 'adam', pass: '(5:55:؛68$Are tty56.4)' };
+
+function openLogin(e) {
+  e && e.preventDefault();
+  document.getElementById('login-overlay').classList.add('open');
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  setTimeout(() => document.getElementById('login-user').focus(), 100);
+}
+
+function closeLogin() {
+  document.getElementById('login-overlay').classList.remove('open');
+}
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if (u === CREDS.user && p === CREDS.pass) {
+    closeLogin();
+    document.getElementById('public-view').classList.remove('active');
+    document.getElementById('admin-view').classList.add('active');
+    document.getElementById('admin-name').textContent = u;
+    refreshAdmin();
+    switchPanel('dashboard', document.querySelector('.sidebar-btn'));
+  } else {
+    document.getElementById('login-error').classList.add('show');
+    document.getElementById('login-pass').value = '';
+  }
+}
+
+function doLogout() {
+  document.getElementById('admin-view').classList.remove('active');
+  document.getElementById('public-view').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Enter key in login
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('login-overlay').classList.contains('open')) {
+    doLogin();
+  }
+});
+
+/* ══════════════════════════════════════════
+   NAVIGATION HELPERS
+══════════════════════════════════════════ */
+function scrollToTop() { window.scrollTo({top:0, behavior:'smooth'}); return false; }
+
+/* ══════════════════════════════════════════
+   ADMIN PANEL SWITCH
+══════════════════════════════════════════ */
+function switchPanel(id, btn) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if(btn) btn.classList.add('active');
+
+  // Show/hide fields based on status if on add-movie
+  if(id === 'add-movie') {
+    updateStatusFields();
+  }
+
+  if(id === 'manage-movies') renderAdminList();
+  if(id === 'dashboard') updateStats();
+}
+
+/* ══════════════════════════════════════════
+   STATUS FIELD TOGGLE
+══════════════════════════════════════════ */
+document.addEventListener('change', e => {
+  if(e.target.id === 'movie-status') updateStatusFields();
+});
+
+function updateStatusFields() {
+  const st = document.getElementById('movie-status').value;
+  document.getElementById('showtimes-field').style.display = st === 'now' ? 'block' : 'none';
+  document.getElementById('release-field').style.display = st === 'coming' ? 'block' : 'none';
+}
+
+/* ══════════════════════════════════════════
+   POSTER PREVIEW
+══════════════════════════════════════════ */
+let currentPosterDataUrl = null;
+
+function previewPoster(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    currentPosterDataUrl = ev.target.result;
+    const img = document.getElementById('poster-preview');
+    img.src = currentPosterDataUrl;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ══════════════════════════════════════════
+   SHOWTIMES
+══════════════════════════════════════════ */
+function addShowtime() {
+  const container = document.getElementById('showtime-entries');
+  const entry = document.createElement('div');
+  entry.className = 'showtime-entry';
+  entry.innerHTML = `
+    <input type="text" placeholder="مثال: الجمعة، ١٦ مايو ٢٠٢٦" class="st-date">
+    <input type="text" placeholder="مثال: 18:00, 21:30" class="st-times">
+    <button class="remove-showtime" onclick="removeShowtime(this)">✕</button>
+  `;
+  container.appendChild(entry);
+}
+
+function removeShowtime(btn) {
+  const entries = document.querySelectorAll('.showtime-entry');
+  if(entries.length > 1) btn.closest('.showtime-entry').remove();
+}
+
+function getShowtimes() {
+  const entries = document.querySelectorAll('.showtime-entry');
+  const result = [];
+  entries.forEach(entry => {
+    const date = entry.querySelector('.st-date').value.trim();
+    const times = entry.querySelector('.st-times').value.trim();
+    if(date || times) result.push({ date, times });
+  });
+  return result;
+}
+
+/* ══════════════════════════════════════════
+   ADD MOVIE
+══════════════════════════════════════════ */
+function addMovie() {
+  const titleEn = document.getElementById('movie-title-en').value.trim();
+  const titleAr = document.getElementById('movie-title-ar').value.trim();
+  const status  = document.getElementById('movie-status').value;
+  const release = document.getElementById('movie-release').value.trim();
+
+  if(!titleEn && !titleAr) {
+    alert('الرجاء إدخال عنوان الفيلم على الأقل');
+    return;
+  }
+
+  const movie = {
+    id: Date.now(),
+    titleEn,
+    titleAr,
+    status,
+    release,
+    poster: currentPosterDataUrl,
+    showtimes: status === 'now' ? getShowtimes() : [],
+    addedAt: new Date().toISOString()
+  };
+
+  const movies = getMovies();
+  movies.unshift(movie);
+  saveMovies(movies);
+
+  // Reset form
+  document.getElementById('movie-title-en').value = '';
+  document.getElementById('movie-title-ar').value = '';
+  document.getElementById('movie-release').value = '';
+  document.getElementById('poster-preview').style.display = 'none';
+  document.getElementById('poster-input').value = '';
+  currentPosterDataUrl = null;
+  document.getElementById('showtime-entries').innerHTML = `
+    <div class="showtime-entry">
+      <input type="text" placeholder="مثال: الخميس، ١٥ مايو ٢٠٢٦" class="st-date">
+      <input type="text" placeholder="مثال: 17:30, 20:15" class="st-times">
+      <button class="remove-showtime" onclick="removeShowtime(this)">✕</button>
+    </div>`;
+
+  // Show success
+  const msg = document.getElementById('add-success');
+  msg.classList.add('show');
+  setTimeout(() => msg.classList.remove('show'), 3000);
+
+  // Refresh public + stats
+  renderPublicMovies();
+  updateStats();
+}
+
+/* ══════════════════════════════════════════
+   DELETE MOVIE
+══════════════════════════════════════════ */
+function deleteMovie(id) {
+  if(!confirm('هل أنت متأكد من حذف هذا الفيلم؟')) return;
+  let movies = getMovies().filter(m => m.id !== id);
+  saveMovies(movies);
+  renderAdminList();
+  renderPublicMovies();
+  updateStats();
+}
+
+/* ══════════════════════════════════════════
+   RENDER PUBLIC
+══════════════════════════════════════════ */
+function renderPublicMovies() {
+  const movies = getMovies();
+  const nowMovies    = movies.filter(m => m.status === 'now');
+  const comingMovies = movies.filter(m => m.status === 'coming');
+
+  renderGrid('now-grid', 'now-empty', nowMovies, 'now');
+  renderGrid('coming-grid', 'coming-empty', comingMovies, 'coming');
+}
+
+function renderGrid(gridId, emptyId, movies, type) {
+  const grid  = document.getElementById(gridId);
+  const empty = document.getElementById(emptyId);
+
+  // Remove old cards (keep empty state div)
+  Array.from(grid.children).forEach(child => {
+    if(child !== empty) child.remove();
+  });
+
+  if(movies.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+
+  movies.forEach(movie => {
+    const card = document.createElement('div');
+    card.className = 'movie-card' + (type === 'coming' ? ' coming-card' : '');
+
+    const posterHTML = movie.poster
+      ? `<img src="${movie.poster}" alt="${movie.titleEn}" style="width:100%;height:100%;object-fit:cover;">`
+      : `<div class="poster-ph"><span>🎬</span><div class="poster-ph-title">${movie.titleEn || movie.titleAr}</div></div>`;
+
+    const badge = type === 'now'
+      ? `<div class="movie-badge">NOW SHOWING</div>`
+      : `<div class="movie-badge coming">COMING SOON</div>`;
+
+    let showtimesHTML = '';
+    if(type === 'now' && movie.showtimes && movie.showtimes.length > 0) {
+      showtimesHTML = `<div class="showtimes-block">`;
+      movie.showtimes.forEach(st => {
+        if(st.date || st.times) {
+          const timePills = st.times
+            ? st.times.split(',').map(t => `<span class="time-chip">${t.trim()}</span>`).join('')
+            : '';
+          showtimesHTML += `
+            <div class="showtime-row">
+              <span class="showtime-date">${st.date}</span>
+              <div class="showtime-times">${timePills}</div>
+            </div>`;
+        }
+      });
+      showtimesHTML += `</div>`;
+    }
+
+    if(type === 'coming' && movie.release) {
+      showtimesHTML = `<div class="coming-release">📅 ${movie.release}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="movie-poster-wrap">${posterHTML}</div>
+      ${badge}
+      <div class="movie-card-body">
+        ${movie.titleEn ? `<div class="movie-card-title-en">${movie.titleEn}</div>` : ''}
+        ${movie.titleAr ? `<div class="movie-card-title-ar">${movie.titleAr}</div>` : ''}
+        ${showtimesHTML}
+      </div>`;
+
+    document.getElementById(gridId).appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════════
+   RENDER ADMIN LIST
+══════════════════════════════════════════ */
+function renderAdminList() {
+  const movies = getMovies();
+  const list = document.getElementById('admin-movie-list');
+  const noMsg = document.getElementById('no-movies-msg');
+  list.innerHTML = '';
+
+  if(movies.length === 0) {
+    noMsg.style.display = 'block';
+    return;
+  }
+  noMsg.style.display = 'none';
+
+  movies.forEach(movie => {
+    const item = document.createElement('div');
+    item.className = 'admin-movie-item';
+
+    const thumbHTML = movie.poster
+      ? `<div class="admin-movie-thumb"><img src="${movie.poster}" alt="poster"></div>`
+      : `<div class="admin-movie-thumb">🎬</div>`;
+
+    const statusBadge = movie.status === 'now'
+      ? `<span class="admin-movie-status status-now">NOW</span>`
+      : `<span class="admin-movie-status status-coming">COMING</span>`;
+
+    item.innerHTML = `
+      ${thumbHTML}
+      <div class="admin-movie-info">
+        <div class="admin-movie-en">${movie.titleEn || '—'}</div>
+        <div class="admin-movie-ar">${movie.titleAr || '—'}</div>
+        <div class="admin-movie-meta">أضيف: ${new Date(movie.addedAt).toLocaleDateString('ar-LB')}</div>
+      </div>
+      ${statusBadge}
+      <button class="delete-movie-btn" onclick="deleteMovie(${movie.id})">🗑️ حذف</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+/* ══════════════════════════════════════════
+   STATS
+══════════════════════════════════════════ */
+function updateStats() {
+  const movies = getMovies();
+  const now    = movies.filter(m => m.status === 'now').length;
+  const coming = movies.filter(m => m.status === 'coming').length;
+  document.getElementById('stat-now').textContent    = now;
+  document.getElementById('stat-coming').textContent = coming;
+  document.getElementById('stat-total').textContent  = movies.length;
+}
+
+function refreshAdmin() {
+  updateStats();
+  renderAdminList();
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  renderPublicMovies();
+  updateStatusFields();
+});
+</script>
+</body>
+</html>
